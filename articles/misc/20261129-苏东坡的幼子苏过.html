@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="苏东坡的幼子苏过 · RedRocks" />
+  <link rel="canonical" href="https://www.redrocks.net/articles/misc/20261129-苏东坡的幼子苏过.html" />
+  <meta property="og:site_name" content="RedRocks" />
+  <meta property="og:title" content="苏东坡的幼子苏过 · RedRocks" />
+  <meta property="og:description" content="苏东坡的幼子苏过 · RedRocks" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.redrocks.net/articles/misc/20261129-苏东坡的幼子苏过.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="苏东坡的幼子苏过 · RedRocks" />
+  <meta name="twitter:description" content="苏东坡的幼子苏过 · RedRocks" />
+  <title>苏东坡的幼子苏过 · RedRocks</title>
+  <link rel="stylesheet" href="/nav.css">
+  <style>
+:root{
+  --bg:#111412;
+  --fg:#f3eee4;
+  --muted:#b9b1a1;
+  --muted-2:rgba(198,190,176,0.8);
+  --accent:#c7a86b;
+  --card:rgba(255,255,255,0.04);
+  --line:rgba(255,255,255,0.06);
+  --line2:rgba(217,202,162,0.22);
+  --panel:rgba(44,50,46,0.82);
+  --panel-strong:rgba(55,61,56,0.9);
+  --shadow:0 18px 40px rgba(0,0,0,0.28);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua","Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:none}
+
+main{
+  width:min(1180px, calc(100% - 32px));
+  margin:0 auto;
+  padding:96px 0 64px; /* space for fixed nav */
+}
+
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(30px, 4.8vw, 50px);
+  line-height:1.04;
+  letter-spacing:-0.03em;
+}
+
+.hero-subtitle{
+  margin:10px 0 0;
+  color:rgba(198,190,176,0.72);
+  font-size:17px;
+  line-height:1.7;
+  font-weight:300;
+  letter-spacing:.01em;
+}
+
+.subtle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0, 1.22fr) minmax(240px, 0.78fr);
+  gap:18px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:
+    linear-gradient(135deg, rgba(50,56,51,0.92), rgba(31,35,33,0.88)),
+    var(--panel);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto -14% -34% 30%;
+  height:320px;
+  background:radial-gradient(circle, rgba(199,168,107,0.12), transparent 70%);
+  pointer-events:none;
+}
+
+.hero-copy,
+.hero-panel{
+  position:relative;
+  z-index:1;
+}
+
+.hero-panel{
+  display:grid;
+  gap:14px;
+  align-content:start;
+}
+
+.hero-line{
+  margin:0;
+  color:var(--muted);
+  font-family:var(--serif);
+  font-size:22px;
+  line-height:1.42;
+  font-weight:400;
+  letter-spacing:-0.01em;
+}
+
+.panel-card{
+  display:block;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)),
+    var(--panel-strong);
+  text-decoration:none;
+  color:inherit;
+}
+
+.panel-label{
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.panel-copy{
+  margin:0;
+  color:var(--muted-2);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.panel-link{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:14px 15px 13px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)),
+    rgba(17,20,18,0.32);
+  color:inherit;
+  text-decoration:none;
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.panel-link:hover{
+  transform:translateY(-1px);
+  border-color:var(--line2);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0)),
+    rgba(17,20,18,0.38);
+}
+
+.panel-link-title{
+  color:#efe6d7;
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.35;
+  letter-spacing:-0.02em;
+}
+
+.panel-link-meta{
+  color:var(--muted-2);
+  font-size:12px;
+  letter-spacing:0.08em;
+}
+
+.panel-quote{
+  margin:0;
+  color:rgba(224,214,194,0.76);
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.3;
+}
+
+.intro-line{
+  margin:0;
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.85;
+  font-weight:300;
+  letter-spacing:.02em;
+}
+
+.section{
+  margin-top:24px;
+  padding:28px;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)),
+    rgba(40,45,42,0.76);
+  box-shadow:var(--shadow);
+}
+
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:18px;
+}
+
+.section-kicker{
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.section-title{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(24px, 3.2vw, 38px);
+  line-height:1.08;
+  letter-spacing:-0.025em;
+}
+
+.section-note{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:18px;
+}
+
+.shelf-grid{
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:16px;
+}
+
+.spine-card{
+  position:relative;
+  min-height:360px;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)),
+    rgba(47,53,49,0.92);
+  box-shadow:var(--shadow);
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.spine-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--line2);
+  box-shadow:0 22px 42px rgba(0,0,0,0.34);
+}
+
+.spine-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.32)),
+    var(--spine-image, linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)));
+  background-size:cover;
+  background-position:center;
+  opacity:.32;
+}
+
+.spine-card::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:16px;
+  width:1px;
+  background:rgba(217,202,162,0.22);
+}
+
+.spine-inner{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:360px;
+  padding:18px 18px 18px 30px;
+}
+
+.spine-top{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.spine-kicker{
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.spine-title{
+  margin:0;
+  color:#efe6d7;
+  font-family:var(--serif);
+  font-size:26px;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  max-height:190px;
+}
+
+.spine-note{
+  color:rgba(198,190,176,0.78);
+  font-size:12px;
+  line-height:1.65;
+}
+
+.spine-meta{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  color:rgba(198,190,176,0.82);
+  font-size:12px;
+}
+
+.spine-badge{
+  display:inline-flex;
+  align-self:flex-start;
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.09);
+  background:rgba(17,20,18,0.26);
+}
+
+.card{
+  background:
+    radial-gradient(circle at top right, rgba(199,168,107,0.1), transparent 35%),
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)),
+    rgba(255,255,255,0.04);
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.card:hover{
+  transform: translateY(-3px);
+  border-color: var(--line2);
+  background:
+    radial-gradient(circle at top right, rgba(199,168,107,0.14), transparent 38%),
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)),
+    rgba(255,255,255,0.055);
+}
+
+.cover{
+  width:100%;
+  height:220px;
+  background:#0b0b0b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+}
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+
+.card-body{
+  padding:16px 16px 18px;
+}
+
+.card-title{
+  font-family:var(--serif);
+  font-size:20px;
+  margin:0 0 8px;
+  line-height:1.24;
+  color:#e4dccd;
+}
+
+.card-body .subtle{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  overflow:hidden;
+  color:var(--muted);
+}
+
+.card-body .subtle.subtle-empty{
+  -webkit-line-clamp:1;
+  min-height:1.35em;
+  opacity:0.38;
+}
+
+.meta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+
+.badge{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--muted-2);
+  font-size:12px;
+}
+
+.footer{
+  margin-top:40px;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Article detail */
+.article{
+  color:rgba(236,229,216,0.9);
+}
+.article h1{margin-top:8px}
+.article .subtle{
+  color:rgba(185,177,161,0.72);
+}
+.article img{
+  display:block;
+  max-width:100%;
+  width:auto;
+  height:auto;
+  margin:18px auto;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.05);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+.article pre{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.05);
+  padding:14px;
+  border-radius:12px;
+  overflow:auto;
+  color:rgba(236,229,216,0.88);
+}
+.article code{
+  font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,"Cascadia Mono",
+    "Segoe UI Mono",Consolas,monospace;
+}
+.article blockquote{
+  margin:14px 0;
+  padding:10px 14px;
+  border-left:3px solid rgba(199,168,107,.4);
+  color:rgba(198,190,176,0.86);
+  background:rgba(255,255,255,.02);
+  border-radius:10px;
+}
+
+.backbar{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.backbar a{
+  color:var(--muted);
+}
+.backbar a:hover{
+  color:var(--fg);
+  text-decoration:underline;
+}
+
+.article p a:hover,
+.article li a:hover,
+.article blockquote a:hover{
+  text-decoration:underline;
+}
+
+.read-tools{
+  position:fixed;
+  top:92px;
+  right:24px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(33,38,35,.78);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 24px rgba(0,0,0,.2);
+}
+
+.read-back{
+  color:var(--accent);
+  font-size:12px;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.read-back:hover{
+  color:#d9caa2;
+  text-decoration:none;
+}
+
+.read-mode{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding-left:10px;
+  border-left:1px solid rgba(255,255,255,.08);
+}
+
+.mode-btn{
+  border:0;
+  background:transparent;
+  color:rgba(198,190,176,.72);
+  font-size:11px;
+  line-height:1;
+  padding:4px 6px;
+  border-radius:999px;
+  cursor:pointer;
+}
+
+.mode-btn.active{
+  color:var(--accent);
+  background:rgba(199,168,107,.12);
+}
+
+body.reading-soft .article{
+  color:rgba(224,216,202,0.82);
+}
+
+body.reading-soft .article .subtle{
+  color:rgba(185,177,161,0.64);
+}
+
+body.reading-soft .article pre{
+  background:rgba(255,255,255,.02);
+  border-color:rgba(255,255,255,.04);
+  color:rgba(224,216,202,0.82);
+}
+
+body.reading-soft .article blockquote{
+  color:rgba(191,183,170,0.78);
+  background:rgba(255,255,255,.015);
+}
+
+@media (max-width: 860px){
+  main{
+    width:min(100% - 28px, 760px);
+    padding:90px 0 56px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .section{
+    padding:22px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .shelf-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+
+  .spine-card,
+  .spine-inner{
+    min-height:300px;
+  }
+
+  .spine-title{
+    font-size:23px;
+    max-height:160px;
+  }
+
+  .cover{
+    height:200px;
+  }
+
+  .read-tools{
+    top:84px;
+    right:14px;
+    padding:8px 10px;
+  }
+}
+
+@media (max-width: 560px){
+  main{
+    width:min(100% - 18px, 760px);
+    padding:78px 0 18px;
+  }
+
+  .hero{
+    padding:14px;
+    gap:12px;
+    border-radius:22px;
+  }
+
+  .hero-copy{
+    min-width:0;
+  }
+
+  .hero-subtitle{
+    font-size:15px;
+    line-height:1.6;
+    margin-top:8px;
+  }
+
+  .panel-card{
+    padding:14px;
+    border-radius:16px;
+  }
+
+  .panel-copy{
+    font-size:12px;
+  }
+
+  .panel-link{
+    padding:13px 14px 12px;
+  }
+
+  .panel-link-title{
+    font-size:17px;
+  }
+
+  .panel-quote{
+    display:none;
+  }
+
+  .section{
+    margin-top:14px;
+    padding:14px;
+    border-radius:20px;
+  }
+
+  .shelf-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .spine-card,
+  .spine-inner{
+    min-height:126px;
+  }
+
+  .spine-card{
+    border-radius:18px;
+  }
+
+  .spine-inner{
+    padding:12px 12px 12px 16px;
+  }
+
+  .spine-top{
+    gap:6px;
+  }
+
+  .spine-title{
+    font-size:17px;
+    line-height:1.08;
+    writing-mode:horizontal-tb;
+    text-orientation:initial;
+    max-height:none;
+  }
+
+  .spine-note{
+    display:none;
+  }
+
+  .spine-meta{
+    gap:6px;
+  }
+
+  .spine-badge{
+    padding:2px 8px;
+    font-size:11px;
+  }
+
+  .read-tools{
+    left:14px;
+    right:auto;
+    max-width:calc(100% - 28px);
+  }
+}
+</style>
+</head>
+<body>
+  <div id="rr-nav-mount" data-current="articles"></div>
+
+  <main>
+    <div class="read-tools" aria-label="阅读工具">
+  <a class="read-back" href="/articles/misc.html">← 返回栏目</a>
+  <div class="read-mode" aria-label="阅读模式">
+    <button class="mode-btn active" data-read-mode="standard" type="button">标准</button>
+    <button class="mode-btn" data-read-mode="soft" type="button">柔和</button>
+  </div>
+</div>
+
+<article class="article">
+  <h1>苏东坡的幼子苏过</h1>
+  <div class="subtle">2026-11-29</div>
+  <div style="height:14px"></div>
+  <p>在河南博物馆的石刻展厅见到苏辙的儿子苏迟为弟弟写的墓志铭，同期出土的志盖则由东坡的幼子苏过为书。千年苏氏文脉中真正伸手可触的实物。</p>
+<p>两宋三百年，苏家天才辈出。老泉凌厉，子瞻旷达，子由温厚，三苏名动千古，占据了大宋文人最耀眼的一席。世人岁岁品读东坡的诗词旷怀、苏辙的温润文章，却常常忽略了那个站在东坡身后，半生随风雪、一生守初心的年轻人——苏叔党，苏过。</p>
+<p>世人惯称他“小坡”，一个“小”字，似乎注定他活在父亲万丈光芒的阴影里。他没有进士及第的荣光，没有朝堂立身的功业，一生仕途寥寥，仅当过几任基层微官，在宋史浩瀚的名臣名录里，算不上显宦，算不上大家。可若读懂他的一生便知：苏家最温柔的风骨、东坡最安稳的归途、大宋最珍贵的文脉传承，大半都藏在这个无名公子的半生坚守里。</p>
+<p>古来文人求学，或拜师书院，或苦读寒窗，循科举之路求功名、立仕途。唯独苏过，拥有世间独一无二的师承。他的先生，是千古第一文人苏轼。旁人求数年师门教诲，他得半生朝夕相伴。</p>
+<p>自孩童稚龄，他便随父辗转浮沉。乌台诗案的惊涛、黄州谪居的清苦，是他最早的人生启蒙。少年长成，元祐朝堂的繁华、文坛的风雅，他耳濡目染，浸润在父亲的笔墨与胸襟之中。可他人生最珍贵的学堂，从不在朱门广厦、不在书斋翰苑，而在岭南瘴地、沧海孤岛。</p>
+<p>绍圣之后，朝堂翻覆，元祐旧臣尽数遭贬。东坡晚年屡遭远逐，惠州荒远，儋州绝境，万里蛮荒，人人避之不及。苏家子弟各有安顿，长兄留乡守业，唯有苏过，毅然抉择，以身赴险。</p>
+<p>惠州岁月，他伴父起居，打理生计、陪读唱和，于清贫岁月里慰藉东坡飘零之心。待到东坡再贬儋州，渡海一途，风涛险恶、瘴疠噬人，是九死一生的绝境。为保全家眷，他将妻儿安顿岭南，孤身一人，渡海随父。</p>
+<p>这是宋史里最动人的一场父子相守。</p>
+<p>儋州三年，孤悬海外，无亲朋故旧，无车马繁华。暮年东坡，半生颠沛，一身风霜，历经半生起落，终落得荒岛飘零。是年仅二十余岁的苏过，撑起了父亲最后的人间烟火。他躬耕劳作、采药葺屋，料理衣食起居，替父亲抵御蛮荒岁月的所有苦寒；他日夜侍侧、陪读论道，亲手誊抄书稿，协助父亲定稿《易传》《书传》《论语说》三部毕生心血的经学巨著。</p>
+<p>东坡晚年最通透、最圆融的思想，皆成于儋州；而这一切传世文脉，若无苏过日夜守护、亲手抄录、悉心保管，大概率会湮灭于海岛潮湿风雨、乱世党禁的焚书浩劫之中。</p>
+<p>世人皆知东坡儋州旷达，一蓑烟雨任平生。却少有人知，这份从容坦荡的底色，是苏过拿半生安稳换来的。万死不测之地，万里飘零之途，世间无人愿赴的绝境，唯有幼子不离不弃、生死相随。</p>
+<p>更难得的是，这份陪伴从不是被动的隐忍受苦。他在蛮荒之地提笔为文，《飓风赋》雄浑苍茫，写尽海天壮阔、造化无常；《思子台赋》沉郁深沉，借古讽今，藏尽家国感慨。诗文清澹有古意，笔墨风骨尽得东坡真传，形似兼得其神，却又多了一份历经苦难的沉静温良。他有才，有学，有风骨，只是半生皆为父亲而活，藏起了自己的锋芒。</p>
+<p>元符大赦，东坡北归，苏过依旧一路相随，护父亲走出半生风雪。常州终局，东坡辞世，山河失一大家，而苏过扛起了苏家所有的重担。他扶灵千里，遵父遗命葬于郏县小峨眉山，安顿家事、整理遗稿，将儋州数年辛苦守护的毕生文稿，悉数交付叔父苏辙汇总珍藏。</p>
+<p>彼时元祐党禁未消，苏家仍是朝堂禁忌，旧臣子弟备受打压，终身不得立身朝堂。苏过隐居颍昌，辟地斜川，自号斜川居士，十年耕读、安贫守道。不攀权贵、不逐名利，于乱世浮沉中，守住苏家清白家风，抚育幼子、珍藏文脉，在无人知晓的岁月里，默默延续东坡精神。</p>
+<p>他一生无缘科场，少年省试落第后，便不再奔赴科举。世人以功名论成败，视他为寻常布衣、微末小官，可他的学问、格局、见识、心性，远胜无数金榜题名的朝堂士子。科举给不了的人间大道、风骨胸襟、处世智慧，东坡用半生风雪、朝夕相伴悉数教他。他没有官方的功名文凭，却读完了大宋最顶级、最刻骨铭心的人生大课。</p>
+<p>待党禁渐松，年逾不惑的苏过，为生计方才出仕，历任税官、县令、州判，皆是基层微职。为官有仁心，治民有惠政，依旧秉承东坡爱民坦荡之风。可惜天不假年，宣和五年，赴任途中染病猝逝，年仅五十二岁。</p>
+<p>他走完了平淡却滚烫的一生。没有惊天功业，没有传世盛名，半生陪父渡尽劫波，半生隐居守尽初心，一生护文脉、守家风、尽忠孝。</p>
+<p>晁说之作为知己，为他提笔作铭，写下最公允、最动容的一生评断。千百年后，三苏坟松柏苍苍，东坡、苏辙长眠于此，苏过静静栖于父亲墓侧，生生世世，续上了千年的朝夕相伴。</p>
+<p>世间千万文人，皆学东坡诗文，唯独苏过，活成了东坡最温柔的归宿。</p>
+<p>他是大宋最被低估的文人，是东坡最珍贵的人间慰藉，是苏家文脉最沉默、最坚定的摆渡人。若无苏过，我们今日所见的东坡，会失了大半风骨、大半文字、大半晚年温柔。</p>
+<hr>
+<h2 id="_1">飓风赋</h2>
+<p><strong>宋·苏过</strong></p>
+<p>仲秋之夕，客有叩门，指云物而告予曰：“海气甚恶，非祲非祥。断霓饮海而北指，赤云夹日而南翔。此飓之渐也，子盍备之？”</p>
+<p>语未卒，庭户肃然，槁叶蔌蔌。惊鸟疾呼，怖兽辟易。忽野马之决骤，矫退飞之六鹢。袭土囊而暴怒，掠众窍之叱吸。予乃入室而坐，敛衽变色。客曰：“未也，此飓之先驱尔。”</p>
+<p>少焉，排户破牖，陨瓦擗屋。礧击巨石，揉拔乔木。势翻渤澥，响振坤轴。疑屏翳之赫怒，执阳侯而将戮。鼓千尺之涛澜，襄百仞之陵谷。吞泥沙于一卷，落崩崖于再触。列万马而并骛，溃千车而争逐。虎豹詟骇，鲸鲵奔蹙。类巨鹿之战，殷声呼之动地；似昆阳之役，举百万于一覆。予亦为之股栗毛耸，索气侧足。夜拊榻而九徙，昼命龟而三卜。盖三日而后息也。</p>
+<p>父老来唁，酒浆罗列，劳余曰：“子胡怖之甚耶？夫造化之神，鼓荡万有，嘘吸之间，曾无留停。方其怒也，山海为之震荡；及其息也，草木恬然自宁。彼飓风者，特一气之振迅耳。”</p>
+<p>余曰：“噫！天地之变，孰知其端？吾闻之，大块噫气，其名为风。风之来也，起于渺冥，发于幽泉。初无定向，孰知其所先？今夫飓之为物，勃然而兴，忽焉而徂。来不可御，去不可追。吾安知其非造物者之戏，以震骇愚夫，而使知天地之威也？”</p>
+<p>客曰：“不然。夫物之有生，各有常度。阴阳之沴，是谓寇虞。飓起于炎海，以时为符。其作也有期，其息也有次。人苟知之，可以豫备。何怖之有？”</p>
+<p>余曰：“嗟乎！人之所知，不若其所不知。天地之广大，变化之纷拏。吾安能测其始终哉？姑置而勿论，且相与饮。”</p>
+<p>于是客醉，余亦忘其怖。</p>
+<hr>
+<h2 id="_2">宋故通直郎眉山苏叔党墓志铭</h2>
+<p><strong>宋·晁说之</strong></p>
+<p>苏过，字叔党，眉山人，端明殿学士、赠太师、谥文忠苏轼子也。母曰同安郡王氏。</p>
+<p>叔党幼颖悟，卓然有成人之量。文忠公在杭州，叔党始生。及乌台之狱，文忠下狱，家迁黄州，叔党才七岁，已能读书。后文忠出入侍从，叔党侍左右，学问日进，文忠深爱之。元祐六年，试礼部，不利，遂不复事科举。以父荫，授右承务郎。</p>
+<p>绍圣初，文忠谪惠州，诸子留宜兴，独叔党侍行。未几，再贬儋耳，地在海外，万里荒邈，瘴雾昏昧，人皆避之唯恐不及。叔党毅然独从，携妻子留惠州，只身渡海，居儋三年。文忠于海隅，著《易传》《书传》《论语说》，叔党抄写扶持，朝夕论学，未尝少怠。邈乎万死不测之险也，独叔党侍先生以往来。</p>
+<p>元符三年，徽宗即位，大赦，文忠北归，叔党随侍。明年，文忠薨于常州。叔党扶丧至郏城，奉公葬于小峨眉山之麓，一如遗命。时元祐党祸方炽，苏氏子弟屏斥不仕，叔党乃居颍昌，治田于城西，名其处曰斜川，日以诗酒自娱，号斜川居士，不妄交游，恬于贫贱者十余年。</p>
+<p>晚岁，不得已而仕。政和二年，监太原府税；五年，知郾城县，有惠政。宣和五年，除通判中山府，赴镇阳，以疾卒，年五十二，官通直郎。</p>
+<p>娶范氏，镇国节度使镇之孙，朝奉大夫百嘉之女，贤而有操。子三人：籥、籍、筠。孙若干人。</p>
+<p>叔党之文，酷似其父，而平夷澹荡，不为豪纵。其诗，清婉有古意；尤善为赋，《飓风》《思子台》二篇，士林传诵。工书画，画枯木竹石，有父风。为人孝悌忠信，重然诺，轻财好义，人有急难，必尽力赴之。</p>
+<p>呜呼！文忠公以盖世之才，不容于时，投荒万里，死生之际，得叔党以侍，而文忠公之学，亦赖叔党而传。叔党孝行，足以动天地，而仕止于此，命也。</p>
+<p>以宣和六年某月某日，葬于郏城文忠公墓之东南。其子籥等，状其行来请铭。予与叔党游久，知其详，不忍辞。</p>
+<p>铭曰：</p>
+<p>公才父似，公质父殊。
+不矜不驰，澹然自拘。
+万里从亲，死生不渝。
+文脉是守，家风是扶。
+命屈当世，名垂千古。
+栖依亲陇，永守三苏。</p>
+  <div class="backbar">
+    <a href="/articles/misc.html">← 返回本栏目</a>
+    <a href="/articles.html">← 返回随笔首页</a>
+  </div>
+</article>
+
+<script>
+  (function () {
+    const storageKey = 'rr-reading-mode';
+    const body = document.body;
+    const buttons = document.querySelectorAll('[data-read-mode]');
+
+    function applyMode(mode) {
+      body.classList.toggle('reading-soft', mode === 'soft');
+      buttons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.readMode === mode);
+      });
+    }
+
+    const saved = localStorage.getItem(storageKey) || 'standard';
+    applyMode(saved);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.readMode || 'standard';
+        localStorage.setItem(storageKey, mode);
+        applyMode(mode);
+      });
+    });
+  })();
+</script>
+    <div class="footer">© 2026 RedRocks</div>
+  </main>
+
+  <script src="/nav.js" defer></script>
+</body>
+</html>
