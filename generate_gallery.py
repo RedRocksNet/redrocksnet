@@ -857,7 +857,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
 
     image_content = ''.join(thumbs) if thumbs else '<p class="subtle">栏目图片暂空，待后续添加。</p>'
     autoplay_ui = (
-        '<button class="panel-card" type="button" id="autoplay-toggle" onclick="toggleAutoplay()">'
+        '\n    <button class="panel-card" type="button" id="autoplay-toggle" onclick="toggleAutoplay()">'
         '<span class="panel-label">Slideshow</span><p class="panel-copy">▶ 自动播放（5 秒/张）</p></button>'
         if folder == "walking/china/tibet" else ""
     )
@@ -890,6 +890,8 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     else startAutoplay();
   }
 """ if folder == "walking/china/tibet" else ""
+    autoplay_start = "\n    startAutoplay();" if folder == "walking/china/tibet" else ""
+    autoplay_stop = "\n    stopAutoplay();" if folder == "walking/china/tibet" else ""
 
     body = f"""
 <section class="hero">
@@ -902,7 +904,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
       <div class="panel-label">Back</div>
       <p class="panel-copy">← 返回系列目录</p>
     </a>
-    {autoplay_ui}
+{autoplay_ui}
   </div>
 </section>
 
@@ -935,7 +937,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     currentIndex = images.indexOf(src);
     document.getElementById('lightbox').style.display = "block";
     showCurrentImage();
-    {"startAutoplay();" if folder == "walking/china/tibet" else ""}
+{autoplay_start}
     const el = document.documentElement;
     if (el.requestFullscreen) {{
       el.requestFullscreen().catch(() => {{}});
@@ -944,7 +946,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
 
   function closeLightbox() {{
     document.getElementById('lightbox').style.display = "none";
-    {"stopAutoplay();" if folder == "walking/china/tibet" else ""}
+{autoplay_stop}
     if (document.fullscreenElement && document.exitFullscreen) {{
       document.exitFullscreen().catch(() => {{}});
     }}
@@ -954,9 +956,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     if (!images.length) return;
     currentIndex = (currentIndex + direction + images.length) % images.length;
     showCurrentImage();
-  }}
-
-{autoplay_script}
+  }}{autoplay_script}
   document.addEventListener('keydown', function(e) {{
     const lb = document.getElementById('lightbox');
     if (lb.style.display !== 'block') return;
