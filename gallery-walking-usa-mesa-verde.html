@@ -566,6 +566,7 @@
   function openLightbox(src) {
     currentIndex = images.indexOf(src);
     document.getElementById('lightbox').style.display = "block";
+
     showCurrentImage();
 
     const el = document.documentElement;
@@ -577,6 +578,7 @@
   function closeLightbox() {
     document.getElementById('lightbox').style.display = "none";
 
+
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -587,6 +589,7 @@
     currentIndex = (currentIndex + direction + images.length) % images.length;
     showCurrentImage();
   }
+
   document.addEventListener('keydown', function(e) {
     const lb = document.getElementById('lightbox');
     if (lb.style.display !== 'block') return;

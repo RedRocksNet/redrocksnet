@@ -892,8 +892,41 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
 """ if folder == "walking/china/tibet" else ""
     autoplay_start = "\n    startAutoplay();" if folder == "walking/china/tibet" else ""
     autoplay_stop = "\n    stopAutoplay();" if folder == "walking/china/tibet" else ""
+    slideshow_style = """
+<style>
+  body.tibet-slideshow #rr-nav-mount {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  body.tibet-slideshow.tibet-nav-visible #rr-nav-mount {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+""" if folder == "walking/china/tibet" else ""
+    slideshow_start = (
+        "\n    document.body.classList.add('tibet-slideshow');"
+        "\n    document.body.classList.remove('tibet-nav-visible');"
+        if folder == "walking/china/tibet" else ""
+    )
+    slideshow_close = (
+        "\n    document.body.classList.remove('tibet-slideshow', 'tibet-nav-visible');"
+        if folder == "walking/china/tibet" else ""
+    )
+    slideshow_toggle = """
+  function toggleSlideshowNav() {
+    const visible = document.body.classList.toggle('tibet-nav-visible');
+    if (visible) {
+      const nav = document.querySelector('#rr-nav-mount .rr-nav');
+      if (nav) nav.classList.remove('hidden');
+    }
+  }
+""" if folder == "walking/china/tibet" else ""
+    slideshow_image_click = ' onclick="toggleSlideshowNav()"' if folder == "walking/china/tibet" else ""
 
     body = f"""
+{slideshow_style}
 <section class="hero">
   <div class="hero-copy">
     <h1 class="hero-title">{html.escape(name)}<span>{html.escape(motto)}</span></h1>
@@ -917,7 +950,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
 <div id="lightbox">
   <span class="close" onclick="closeLightbox()">&times;</span>
   <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
-  <img id="lightbox-img" src="">
+  <img id="lightbox-img" src=""{slideshow_image_click}>
   <div id="lightbox-caption"></div>
   <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
 </div>
@@ -936,6 +969,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
   function openLightbox(src) {{
     currentIndex = images.indexOf(src);
     document.getElementById('lightbox').style.display = "block";
+{slideshow_start}
     showCurrentImage();
 {autoplay_start}
     const el = document.documentElement;
@@ -946,6 +980,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
 
   function closeLightbox() {{
     document.getElementById('lightbox').style.display = "none";
+{slideshow_close}
 {autoplay_stop}
     if (document.fullscreenElement && document.exitFullscreen) {{
       document.exitFullscreen().catch(() => {{}});
@@ -957,6 +992,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     currentIndex = (currentIndex + direction + images.length) % images.length;
     showCurrentImage();
   }}{autoplay_script}
+{slideshow_toggle}
   document.addEventListener('keydown', function(e) {{
     const lb = document.getElementById('lightbox');
     if (lb.style.display !== 'block') return;

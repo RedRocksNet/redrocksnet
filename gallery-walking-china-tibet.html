@@ -469,7 +469,19 @@
 <body>
   <div id="rr-nav-mount" data-current="gallery"></div>
   <main>
-    <section class="hero">
+    <style>
+  body.tibet-slideshow #rr-nav-mount {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  body.tibet-slideshow.tibet-nav-visible #rr-nav-mount {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+
+<section class="hero">
   <div class="hero-copy">
     <h1 class="hero-title">Tibet<span>2001 年西藏行走中的黑白影像。</span></h1>
   </div>
@@ -1523,7 +1535,7 @@
 <div id="lightbox">
   <span class="close" onclick="closeLightbox()">&times;</span>
   <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
-  <img id="lightbox-img" src="">
+  <img id="lightbox-img" src="" onclick="toggleSlideshowNav()">
   <div id="lightbox-caption"></div>
   <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
 </div>
@@ -1542,6 +1554,9 @@
   function openLightbox(src) {
     currentIndex = images.indexOf(src);
     document.getElementById('lightbox').style.display = "block";
+
+    document.body.classList.add('tibet-slideshow');
+    document.body.classList.remove('tibet-nav-visible');
     showCurrentImage();
 
     startAutoplay();
@@ -1553,6 +1568,8 @@
 
   function closeLightbox() {
     document.getElementById('lightbox').style.display = "none";
+
+    document.body.classList.remove('tibet-slideshow', 'tibet-nav-visible');
 
     stopAutoplay();
     if (document.fullscreenElement && document.exitFullscreen) {
@@ -1591,6 +1608,15 @@
   function toggleAutoplay() {
     if (autoplayTimer) stopAutoplay();
     else startAutoplay();
+  }
+
+
+  function toggleSlideshowNav() {
+    const visible = document.body.classList.toggle('tibet-nav-visible');
+    if (visible) {
+      const nav = document.querySelector('#rr-nav-mount .rr-nav');
+      if (nav) nav.classList.remove('hidden');
+    }
   }
 
   document.addEventListener('keydown', function(e) {
