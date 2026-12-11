@@ -479,7 +479,6 @@
       <div class="panel-label">Back</div>
       <p class="panel-copy">← 返回系列目录</p>
     </a>
-
   </div>
 </section>
 
@@ -513,7 +512,6 @@
     document.getElementById('lightbox').style.display = "block";
 
     showCurrentImage();
-
     const el = document.documentElement;
     if (el.requestFullscreen) {
       el.requestFullscreen().catch(() => {});
@@ -522,7 +520,6 @@
 
   function closeLightbox() {
     document.getElementById('lightbox').style.display = "none";
-
 
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});

@@ -856,42 +856,6 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     js_captions = json.dumps(captions, ensure_ascii=False)
 
     image_content = ''.join(thumbs) if thumbs else '<p class="subtle">栏目图片暂空，待后续添加。</p>'
-    autoplay_ui = (
-        '\n    <button class="panel-card" type="button" id="autoplay-toggle" onclick="toggleAutoplay()">'
-        '<span class="panel-label">Slideshow</span><p class="panel-copy">▶ 自动播放（5 秒/张）</p></button>'
-        if folder == "walking/china/tibet" else ""
-    )
-    autoplay_script = """
-  let autoplayTimer = null;
-  const autoplayInterval = 5000;
-
-  function updateAutoplayLabel() {
-    const button = document.getElementById('autoplay-toggle');
-    if (!button) return;
-    button.querySelector('.panel-copy').textContent = autoplayTimer
-      ? 'Ⅱ 暂停自动播放'
-      : '▶ 自动播放（5 秒/张）';
-  }
-
-  function startAutoplay() {
-    if (autoplayTimer || images.length < 2) return;
-    autoplayTimer = window.setInterval(() => changeImage(1), autoplayInterval);
-    updateAutoplayLabel();
-  }
-
-  function stopAutoplay() {
-    if (autoplayTimer) window.clearInterval(autoplayTimer);
-    autoplayTimer = null;
-    updateAutoplayLabel();
-  }
-
-  function toggleAutoplay() {
-    if (autoplayTimer) stopAutoplay();
-    else startAutoplay();
-  }
-""" if folder == "walking/china/tibet" else ""
-    autoplay_start = "\n    startAutoplay();" if folder == "walking/china/tibet" else ""
-    autoplay_stop = "\n    stopAutoplay();" if folder == "walking/china/tibet" else ""
     slideshow_style = """
 <style>
   body.tibet-slideshow #rr-nav-mount {
@@ -937,7 +901,6 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
       <div class="panel-label">Back</div>
       <p class="panel-copy">← 返回系列目录</p>
     </a>
-{autoplay_ui}
   </div>
 </section>
 
@@ -971,7 +934,6 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     document.getElementById('lightbox').style.display = "block";
 {slideshow_start}
     showCurrentImage();
-{autoplay_start}
     const el = document.documentElement;
     if (el.requestFullscreen) {{
       el.requestFullscreen().catch(() => {{}});
@@ -981,7 +943,6 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
   function closeLightbox() {{
     document.getElementById('lightbox').style.display = "none";
 {slideshow_close}
-{autoplay_stop}
     if (document.fullscreenElement && document.exitFullscreen) {{
       document.exitFullscreen().catch(() => {{}});
     }}
@@ -991,7 +952,7 @@ def build_series_page(folder: str, name: str, motto: str, back_href: str = "gall
     if (!images.length) return;
     currentIndex = (currentIndex + direction + images.length) % images.length;
     showCurrentImage();
-  }}{autoplay_script}
+  }}
 {slideshow_toggle}
   document.addEventListener('keydown', function(e) {{
     const lb = document.getElementById('lightbox');
