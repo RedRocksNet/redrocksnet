@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tibet · 摄影作品</title>
+  <link rel="stylesheet" href="/nav.css">
+  <style>
+    :root {
+      --bg: #171a19;
+      --panel: rgba(43, 48, 44, 0.8);
+      --panel-strong: rgba(49, 55, 50, 0.9);
+      --line: rgba(215, 201, 165, 0.12);
+      --line-strong: rgba(215, 201, 165, 0.22);
+      --text: #ebe5d8;
+      --muted: #b9b1a1;
+      --accent: #c7a86b;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+      --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", "Book Antiqua", "Songti SC", "STSong", serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        linear-gradient(180deg, rgba(23, 26, 25, 0.72), rgba(23, 26, 25, 0.92)),
+        radial-gradient(circle at top, rgba(111, 138, 114, 0.12), transparent 28%),
+        linear-gradient(180deg, #191d1b 0%, #1c211f 32%, #232826 100%);
+      letter-spacing: 0.01em;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 34px, 34px 100%;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 78%);
+      opacity: 0.18;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 96px 0 64px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.8vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(240px, 0.76fr);
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(50, 56, 51, 0.92), rgba(31, 35, 33, 0.88)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-minimal {
+      display: block;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)),
+        rgba(40, 45, 42, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-minimal::after {
+      display: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -14% -34% 30%;
+      height: 320px;
+      background: radial-gradient(circle, rgba(199, 168, 107, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-copy,
+    .hero-panel {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: rgba(199, 168, 107, 0.5);
+    }
+
+    .hero-title span {
+      display: inline;
+      color: rgba(185, 177, 161, 0.62);
+      font-size: 0.5em;
+      font-weight: 400;
+      margin-left: 10px;
+      letter-spacing: 0;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .panel-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+        var(--panel-strong);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .panel-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(217, 202, 162, 0.24);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+        rgba(55, 61, 56, 0.92);
+    }
+
+    .panel-label {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .panel-copy {
+      margin: 0;
+      color: rgba(198, 190, 176, 0.8);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .panel-quote {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.28;
+      color: rgba(224, 214, 194, 0.76);
+    }
+
+    .hero-line {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .section {
+      margin-top: 28px;
+      padding: 28px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+        rgba(40, 45, 42, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    /* ===== Series grid (index) ===== */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .series-card {
+      background:
+        radial-gradient(circle at top right, rgba(199, 168, 107, 0.1), transparent 35%),
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)),
+        rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 22px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .series-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 202, 162, 0.28);
+      background:
+        radial-gradient(circle at top right, rgba(199, 168, 107, 0.14), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)),
+        rgba(255,255,255,0.055);
+    }
+
+    /* cover frame keeps consistent grid height,
+       but image keeps original aspect ratio (no crop) */
+    .series-cover {
+      width: 100%;
+      height: 260px;
+      background: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .series-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .series-meta {
+      padding: 18px 18px 20px;
+    }
+
+    .series-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.12;
+      margin: 0 0 6px;
+      color: #d8d0c1;
+    }
+
+    .series-meta .subtle {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ===== Thumbnails (series page) ===== */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .thumb {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .thumb:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .thumb-frame {
+      width: 100%;
+      height: 260px;
+      background: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* keep aspect ratio */
+      display: block;
+    }
+
+    .thumb-caption {
+      padding: 10px 14px 12px;
+      color: #9f998e;
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+
+    .backlink {
+      margin-top: 18px;
+    }
+
+    .backlink a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .backlink a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* ===== Lightbox ===== */
+    #lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: rgba(0,0,0,0.92);
+      box-sizing: border-box;
+    }
+
+    #lightbox #lightbox-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 92vw;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    #lightbox-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(760px, calc(100% - 96px));
+      color: rgba(235, 229, 216, 0.72);
+      font-family: var(--serif);
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    #lightbox .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #lightbox .nav-btn {
+      position: absolute;
+      top: 50%;
+      font-size: 60px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      padding: 10px;
+      transform: translateY(-50%);
+    }
+
+    #lightbox .prev { left: 20px; }
+    #lightbox .next { right: 20px; }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .series-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        width: min(100% - 20px, 1180px);
+        padding-top: 82px;
+        padding-bottom: 42px;
+      }
+
+      .hero,
+      .section {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .hero-title {
+        font-size: clamp(34px, 11vw, 54px);
+      }
+
+      .series-cover,
+      .thumb-frame {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="rr-nav-mount" data-current="gallery"></div>
+  <main>
+    <section class="hero">
+  <div class="hero-copy">
+    <h1 class="hero-title">Tibet<span>2001 年西藏行走中的黑白影像。</span></h1>
+  </div>
+
+  <div class="hero-panel">
+    <a class="panel-card" href="gallery-walking-china.html">
+      <div class="panel-label">Back</div>
+      <p class="panel-copy">← 返回系列目录</p>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="thumb-grid">
+    <div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3422.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3422.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3442.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3442.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3453.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3453.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3459.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3459.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3471.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3471.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3492.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3492.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3495.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3495.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3499.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3499.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3552.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3552.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3574.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3574.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3587.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3587.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3595.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3595.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3598.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3598.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3622.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3622.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3634.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3634.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3636.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3636.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3639.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3639.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3646.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3646.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3649.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3649.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3680.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3680.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3683.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3683.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3686.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3686.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3689.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3689.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3724.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3724.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3740.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3740.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3794.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3794.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3799.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3799.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3802.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3802.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3806.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3806.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3808.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3808.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3809.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3809.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3810.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3810.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3827.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3827.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3831.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3831.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3834.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3834.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn3838.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn3838.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3891.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3891.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3896.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3896.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN3931.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN3931.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4036.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4036.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4039.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4039.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4059.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4059.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4060.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4060.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4063.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4063.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4066.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4066.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4067.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4067.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4087.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4087.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4088.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4088.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4093.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4093.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4101.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4101.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4133.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4133.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4138.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4138.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4160.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4160.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4171.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4171.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4193.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4193.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4199.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4199.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4201.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4201.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4218.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4218.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4220.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4220.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4401.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4401.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4402.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4402.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4404.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4404.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4416.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4416.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4428.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4428.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4444.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4444.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4500.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4500.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4511.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4511.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4522.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4522.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4525.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4525.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4537.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4537.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4541.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4541.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4548.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4548.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4565.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4565.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4605.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4605.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4607.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4607.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4608.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4608.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4609.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4609.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4613.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4613.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4614.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4614.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4618.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4618.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4621.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4621.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4623.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4623.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4626.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4626.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4628.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4628.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4629.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4629.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4632.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4632.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4636.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4636.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4637.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4637.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4638.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4638.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4640.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4640.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4648.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4648.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4655.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4655.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4656.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4656.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4662.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4662.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4679.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4679.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4685.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4685.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4686.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4686.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4693.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4693.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4694.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4694.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4696.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4696.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4699.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4699.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4703.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4703.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4710.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4710.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4711.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4711.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4713.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4713.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4715.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4715.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4721.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4721.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4743.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4743.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4744.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4744.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4755.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4755.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4761.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4761.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4767.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4767.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4768.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4768.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4770.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4770.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4772.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4772.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4774.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4774.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4783.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4783.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4785.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4785.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4898.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4898.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4899.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4899.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4947.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4947.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4948.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4948.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4949.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4949.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4951.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4951.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4982.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4982.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4994.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4994.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN4995.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN4995.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5007.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5007.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5014.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5014.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5016.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5016.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5019.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5019.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5021.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5021.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5027.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5027.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5031.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5031.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5034.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5034.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5052.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5052.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5062.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5062.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5063.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5063.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5064.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5064.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5068.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5068.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5155.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5155.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5167.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5167.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5174.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5174.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5184.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5184.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5193.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5193.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5195.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5195.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5220.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5220.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5246.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5246.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5269.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5269.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5297.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5297.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5308.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5308.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5309.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5309.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5321.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5321.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5324.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5324.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5336.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5336.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5352.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5352.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5360.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5360.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5368.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5368.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5370.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5370.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5382.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5382.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5409.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5409.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5422.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5422.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5441.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5441.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5462.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5462.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn5470s.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn5470s.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5494.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5494.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5512.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5512.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5544.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5544.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5589.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5589.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5728.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5728.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5749.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5749.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5769 Pano.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5769 Pano.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5859.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5859.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5942.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5942.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN5986.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN5986.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN6020.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN6020.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/DSCN6040.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/DSCN6040.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6595.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6595.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6596.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6596.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6597.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6597.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6599.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6599.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6600.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6600.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6605.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6605.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6609.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6609.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6610.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6610.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6620.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6620.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6622.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6622.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6623.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6623.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6625.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6625.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6626.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6626.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6630.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6630.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6632.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6632.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6634.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6634.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6635.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6635.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6637.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6637.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6671.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6671.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6673.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6673.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6674.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6674.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6678.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6678.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6679.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6679.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6682.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6682.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6684.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6684.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6685.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6685.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6686.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6686.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6690.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6690.jpg" alt="">
+  </div>
+  
+</div><div class="thumb" onclick="openLightbox('images/walking/china/tibet/Dscn6693.jpg')">
+  <div class="thumb-frame">
+    <img src="images/walking/china/tibet/Dscn6693.jpg" alt="">
+  </div>
+  
+</div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <span class="close" onclick="closeLightbox()">&times;</span>
+  <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
+  <img id="lightbox-img" src="">
+  <div id="lightbox-caption"></div>
+  <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
+</div>
+
+<script>
+  let images = ["images/walking/china/tibet/DSCN3422.jpg", "images/walking/china/tibet/DSCN3442.jpg", "images/walking/china/tibet/DSCN3453.jpg", "images/walking/china/tibet/DSCN3459.jpg", "images/walking/china/tibet/DSCN3471.jpg", "images/walking/china/tibet/DSCN3492.jpg", "images/walking/china/tibet/DSCN3495.jpg", "images/walking/china/tibet/DSCN3499.jpg", "images/walking/china/tibet/DSCN3552.jpg", "images/walking/china/tibet/DSCN3574.jpg", "images/walking/china/tibet/DSCN3587.jpg", "images/walking/china/tibet/DSCN3595.jpg", "images/walking/china/tibet/DSCN3598.jpg", "images/walking/china/tibet/DSCN3622.jpg", "images/walking/china/tibet/DSCN3634.jpg", "images/walking/china/tibet/DSCN3636.jpg", "images/walking/china/tibet/DSCN3639.jpg", "images/walking/china/tibet/DSCN3646.jpg", "images/walking/china/tibet/DSCN3649.jpg", "images/walking/china/tibet/Dscn3680.jpg", "images/walking/china/tibet/Dscn3683.jpg", "images/walking/china/tibet/Dscn3686.jpg", "images/walking/china/tibet/Dscn3689.jpg", "images/walking/china/tibet/Dscn3724.jpg", "images/walking/china/tibet/Dscn3740.jpg", "images/walking/china/tibet/Dscn3794.jpg", "images/walking/china/tibet/Dscn3799.jpg", "images/walking/china/tibet/Dscn3802.jpg", "images/walking/china/tibet/Dscn3806.jpg", "images/walking/china/tibet/Dscn3808.jpg", "images/walking/china/tibet/Dscn3809.jpg", "images/walking/china/tibet/Dscn3810.jpg", "images/walking/china/tibet/Dscn3827.jpg", "images/walking/china/tibet/Dscn3831.jpg", "images/walking/china/tibet/Dscn3834.jpg", "images/walking/china/tibet/Dscn3838.jpg", "images/walking/china/tibet/DSCN3891.jpg", "images/walking/china/tibet/DSCN3896.jpg", "images/walking/china/tibet/DSCN3931.jpg", "images/walking/china/tibet/DSCN4036.jpg", "images/walking/china/tibet/DSCN4039.jpg", "images/walking/china/tibet/DSCN4059.jpg", "images/walking/china/tibet/DSCN4060.jpg", "images/walking/china/tibet/DSCN4063.jpg", "images/walking/china/tibet/DSCN4066.jpg", "images/walking/china/tibet/DSCN4067.jpg", "images/walking/china/tibet/DSCN4087.jpg", "images/walking/china/tibet/DSCN4088.jpg", "images/walking/china/tibet/DSCN4093.jpg", "images/walking/china/tibet/DSCN4101.jpg", "images/walking/china/tibet/DSCN4133.jpg", "images/walking/china/tibet/DSCN4138.jpg", "images/walking/china/tibet/DSCN4160.jpg", "images/walking/china/tibet/DSCN4171.jpg", "images/walking/china/tibet/DSCN4193.jpg", "images/walking/china/tibet/DSCN4199.jpg", "images/walking/china/tibet/DSCN4201.jpg", "images/walking/china/tibet/DSCN4218.jpg", "images/walking/china/tibet/DSCN4220.jpg", "images/walking/china/tibet/DSCN4401.jpg", "images/walking/china/tibet/DSCN4402.jpg", "images/walking/china/tibet/DSCN4404.jpg", "images/walking/china/tibet/DSCN4416.jpg", "images/walking/china/tibet/DSCN4428.jpg", "images/walking/china/tibet/DSCN4444.jpg", "images/walking/china/tibet/DSCN4500.jpg", "images/walking/china/tibet/DSCN4511.jpg", "images/walking/china/tibet/DSCN4522.jpg", "images/walking/china/tibet/DSCN4525.jpg", "images/walking/china/tibet/DSCN4537.jpg", "images/walking/china/tibet/DSCN4541.jpg", "images/walking/china/tibet/DSCN4548.jpg", "images/walking/china/tibet/DSCN4565.jpg", "images/walking/china/tibet/DSCN4605.jpg", "images/walking/china/tibet/DSCN4607.jpg", "images/walking/china/tibet/DSCN4608.jpg", "images/walking/china/tibet/DSCN4609.jpg", "images/walking/china/tibet/DSCN4613.jpg", "images/walking/china/tibet/DSCN4614.jpg", "images/walking/china/tibet/DSCN4618.jpg", "images/walking/china/tibet/DSCN4621.jpg", "images/walking/china/tibet/DSCN4623.jpg", "images/walking/china/tibet/DSCN4626.jpg", "images/walking/china/tibet/DSCN4628.jpg", "images/walking/china/tibet/DSCN4629.jpg", "images/walking/china/tibet/DSCN4632.jpg", "images/walking/china/tibet/DSCN4636.jpg", "images/walking/china/tibet/DSCN4637.jpg", "images/walking/china/tibet/DSCN4638.jpg", "images/walking/china/tibet/DSCN4640.jpg", "images/walking/china/tibet/DSCN4648.jpg", "images/walking/china/tibet/DSCN4655.jpg", "images/walking/china/tibet/DSCN4656.jpg", "images/walking/china/tibet/DSCN4662.jpg", "images/walking/china/tibet/DSCN4679.jpg", "images/walking/china/tibet/DSCN4685.jpg", "images/walking/china/tibet/DSCN4686.jpg", "images/walking/china/tibet/DSCN4693.jpg", "images/walking/china/tibet/DSCN4694.jpg", "images/walking/china/tibet/DSCN4696.jpg", "images/walking/china/tibet/DSCN4699.jpg", "images/walking/china/tibet/DSCN4703.jpg", "images/walking/china/tibet/DSCN4710.jpg", "images/walking/china/tibet/DSCN4711.jpg", "images/walking/china/tibet/DSCN4713.jpg", "images/walking/china/tibet/DSCN4715.jpg", "images/walking/china/tibet/DSCN4721.jpg", "images/walking/china/tibet/DSCN4743.jpg", "images/walking/china/tibet/DSCN4744.jpg", "images/walking/china/tibet/DSCN4755.jpg", "images/walking/china/tibet/DSCN4761.jpg", "images/walking/china/tibet/DSCN4767.jpg", "images/walking/china/tibet/DSCN4768.jpg", "images/walking/china/tibet/DSCN4770.jpg", "images/walking/china/tibet/DSCN4772.jpg", "images/walking/china/tibet/DSCN4774.jpg", "images/walking/china/tibet/DSCN4783.jpg", "images/walking/china/tibet/DSCN4785.jpg", "images/walking/china/tibet/DSCN4898.jpg", "images/walking/china/tibet/DSCN4899.jpg", "images/walking/china/tibet/DSCN4947.jpg", "images/walking/china/tibet/DSCN4948.jpg", "images/walking/china/tibet/DSCN4949.jpg", "images/walking/china/tibet/DSCN4951.jpg", "images/walking/china/tibet/DSCN4982.jpg", "images/walking/china/tibet/DSCN4994.jpg", "images/walking/china/tibet/DSCN4995.jpg", "images/walking/china/tibet/DSCN5007.jpg", "images/walking/china/tibet/DSCN5014.jpg", "images/walking/china/tibet/DSCN5016.jpg", "images/walking/china/tibet/DSCN5019.jpg", "images/walking/china/tibet/DSCN5021.jpg", "images/walking/china/tibet/DSCN5027.jpg", "images/walking/china/tibet/DSCN5031.jpg", "images/walking/china/tibet/DSCN5034.jpg", "images/walking/china/tibet/DSCN5052.jpg", "images/walking/china/tibet/DSCN5062.jpg", "images/walking/china/tibet/DSCN5063.jpg", "images/walking/china/tibet/DSCN5064.jpg", "images/walking/china/tibet/DSCN5068.jpg", "images/walking/china/tibet/DSCN5155.jpg", "images/walking/china/tibet/DSCN5167.jpg", "images/walking/china/tibet/DSCN5174.jpg", "images/walking/china/tibet/DSCN5184.jpg", "images/walking/china/tibet/DSCN5193.jpg", "images/walking/china/tibet/DSCN5195.jpg", "images/walking/china/tibet/DSCN5220.jpg", "images/walking/china/tibet/DSCN5246.jpg", "images/walking/china/tibet/DSCN5269.jpg", "images/walking/china/tibet/DSCN5297.jpg", "images/walking/china/tibet/DSCN5308.jpg", "images/walking/china/tibet/DSCN5309.jpg", "images/walking/china/tibet/DSCN5321.jpg", "images/walking/china/tibet/DSCN5324.jpg", "images/walking/china/tibet/DSCN5336.jpg", "images/walking/china/tibet/DSCN5352.jpg", "images/walking/china/tibet/DSCN5360.jpg", "images/walking/china/tibet/DSCN5368.jpg", "images/walking/china/tibet/DSCN5370.jpg", "images/walking/china/tibet/DSCN5382.jpg", "images/walking/china/tibet/DSCN5409.jpg", "images/walking/china/tibet/DSCN5422.jpg", "images/walking/china/tibet/DSCN5441.jpg", "images/walking/china/tibet/DSCN5462.jpg", "images/walking/china/tibet/Dscn5470s.jpg", "images/walking/china/tibet/DSCN5494.jpg", "images/walking/china/tibet/DSCN5512.jpg", "images/walking/china/tibet/DSCN5544.jpg", "images/walking/china/tibet/DSCN5589.jpg", "images/walking/china/tibet/DSCN5728.jpg", "images/walking/china/tibet/DSCN5749.jpg", "images/walking/china/tibet/DSCN5769 Pano.jpg", "images/walking/china/tibet/DSCN5859.jpg", "images/walking/china/tibet/DSCN5942.jpg", "images/walking/china/tibet/DSCN5986.jpg", "images/walking/china/tibet/DSCN6020.jpg", "images/walking/china/tibet/DSCN6040.jpg", "images/walking/china/tibet/Dscn6595.jpg", "images/walking/china/tibet/Dscn6596.jpg", "images/walking/china/tibet/Dscn6597.jpg", "images/walking/china/tibet/Dscn6599.jpg", "images/walking/china/tibet/Dscn6600.jpg", "images/walking/china/tibet/Dscn6605.jpg", "images/walking/china/tibet/Dscn6609.jpg", "images/walking/china/tibet/Dscn6610.jpg", "images/walking/china/tibet/Dscn6620.jpg", "images/walking/china/tibet/Dscn6622.jpg", "images/walking/china/tibet/Dscn6623.jpg", "images/walking/china/tibet/Dscn6625.jpg", "images/walking/china/tibet/Dscn6626.jpg", "images/walking/china/tibet/Dscn6630.jpg", "images/walking/china/tibet/Dscn6632.jpg", "images/walking/china/tibet/Dscn6634.jpg", "images/walking/china/tibet/Dscn6635.jpg", "images/walking/china/tibet/Dscn6637.jpg", "images/walking/china/tibet/Dscn6671.jpg", "images/walking/china/tibet/Dscn6673.jpg", "images/walking/china/tibet/Dscn6674.jpg", "images/walking/china/tibet/Dscn6678.jpg", "images/walking/china/tibet/Dscn6679.jpg", "images/walking/china/tibet/Dscn6682.jpg", "images/walking/china/tibet/Dscn6684.jpg", "images/walking/china/tibet/Dscn6685.jpg", "images/walking/china/tibet/Dscn6686.jpg", "images/walking/china/tibet/Dscn6690.jpg", "images/walking/china/tibet/Dscn6693.jpg"];
+  let captions = {};
+  let currentIndex = 0;
+
+  function showCurrentImage() {
+    const src = images[currentIndex];
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-caption').textContent = captions[src] || '';
+  }
+
+  function openLightbox(src) {
+    currentIndex = images.indexOf(src);
+    document.getElementById('lightbox').style.display = "block";
+    showCurrentImage();
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = "none";
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function changeImage(direction) {
+    if (!images.length) return;
+    currentIndex = (currentIndex + direction + images.length) % images.length;
+    showCurrentImage();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (lb.style.display !== 'block') return;
+
+    if (e.key === 'ArrowRight') {
+      changeImage(1);
+    } else if (e.key === 'ArrowLeft') {
+      changeImage(-1);
+    } else if (e.key === ' ' || e.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+</script>
+    <div class="footer">© RedRocks</div>
+  </main>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

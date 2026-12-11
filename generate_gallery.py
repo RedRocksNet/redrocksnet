@@ -33,6 +33,9 @@ TRAVEL_SUBSERIES = [
 ]
 
 TRAVEL_CITIES = {
+    "china": [
+        ("tibet", "Tibet", "2001 年西藏行走中的黑白影像。"),
+    ],
     "usa": [
         ("new-orleans", "新奥尔良", "密西西比河入海口的音乐、人物与城市记忆。"),
         ("mesa-verde", "Mesa Verde", "高原、岩居与消失在时间深处的古代聚落。"),
