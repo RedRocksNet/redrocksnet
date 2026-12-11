@@ -479,6 +479,7 @@
       <div class="panel-label">Back</div>
       <p class="panel-copy">← 返回系列目录</p>
     </a>
+    <button class="panel-card" type="button" id="autoplay-toggle" onclick="toggleAutoplay()"><span class="panel-label">Slideshow</span><p class="panel-copy">▶ 自动播放（5 秒/张）</p></button>
   </div>
 </section>
 
@@ -1541,6 +1542,7 @@
     currentIndex = images.indexOf(src);
     document.getElementById('lightbox').style.display = "block";
     showCurrentImage();
+    startAutoplay();
     const el = document.documentElement;
     if (el.requestFullscreen) {
       el.requestFullscreen().catch(() => {});
@@ -1549,6 +1551,7 @@
 
   function closeLightbox() {
     document.getElementById('lightbox').style.display = "none";
+    stopAutoplay();
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -1558,6 +1561,35 @@
     if (!images.length) return;
     currentIndex = (currentIndex + direction + images.length) % images.length;
     showCurrentImage();
+  }
+
+
+  let autoplayTimer = null;
+  const autoplayInterval = 5000;
+
+  function updateAutoplayLabel() {
+    const button = document.getElementById('autoplay-toggle');
+    if (!button) return;
+    button.querySelector('.panel-copy').textContent = autoplayTimer
+      ? 'Ⅱ 暂停自动播放'
+      : '▶ 自动播放（5 秒/张）';
+  }
+
+  function startAutoplay() {
+    if (autoplayTimer || images.length < 2) return;
+    autoplayTimer = window.setInterval(() => changeImage(1), autoplayInterval);
+    updateAutoplayLabel();
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) window.clearInterval(autoplayTimer);
+    autoplayTimer = null;
+    updateAutoplayLabel();
+  }
+
+  function toggleAutoplay() {
+    if (autoplayTimer) stopAutoplay();
+    else startAutoplay();
   }
 
   document.addEventListener('keydown', function(e) {
